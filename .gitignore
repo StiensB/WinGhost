@@ -1,0 +1,16 @@
+# Rust build and release artifacts
+/target/
+/dist/
+
+# Legacy proof-of-concept archive
+/legacy/
+
+# IDE and local Windows state
+/.vs/
+/.vscode/
+*.user
+*.suo
+*.rsuser
+
+# Local application configuration
+/WinGhost/

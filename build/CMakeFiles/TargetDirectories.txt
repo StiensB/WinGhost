@@ -1,0 +1,3 @@
+C:/Users/brays/Documents/repos/WinGhost/build/CMakeFiles/WinGhost.dir
+C:/Users/brays/Documents/repos/WinGhost/build/CMakeFiles/edit_cache.dir
+C:/Users/brays/Documents/repos/WinGhost/build/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,12 @@
+[package]
+name = "winghost-platform"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+winghost-terminal = { path = "../winghost-terminal" }
+windows.workspace = true
+
+[lints]
+workspace = true

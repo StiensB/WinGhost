@@ -1,0 +1,47 @@
+name: Windows build
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+          components: rustfmt, clippy
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Lint
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Test
+        run: cargo test --workspace
+
+      - name: Build release executable
+        run: cargo build --release
+
+      - name: Create portable archive
+        shell: pwsh
+        run: .\scripts\build-release.ps1 -SkipValidation
+
+      - name: Upload portable archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: winghost-portable-${{ github.sha }}
+          path: dist\WinGhost-*-win-x64.zip
+          if-no-files-found: error
+
+# This workflow deliberately does not sign, publish, or upload MSIX packages.

@@ -1,0 +1,20 @@
+[package]
+name = "winghost-app"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+build = "build.rs"
+
+[dependencies]
+winghost-config = { path = "../winghost-config" }
+winghost-platform = { path = "../winghost-platform" }
+winghost-renderer = { path = "../winghost-renderer" }
+winghost-terminal = { path = "../winghost-terminal" }
+winghost-ui = { path = "../winghost-ui" }
+windows.workspace = true
+
+[build-dependencies]
+embed-resource = "=3.0.2"
+
+[lints]
+workspace = true
